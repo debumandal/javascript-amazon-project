@@ -99,3 +99,16 @@ document.querySelectorAll(".js-delete-link").forEach((link) => {
     container.remove();
   });
 });
+
+function updateCartQuantity() {
+  let cartQuantity = 0;
+
+  cart.forEach((item) => {
+    cartQuantity += item.quantity;
+  });
+
+  document.querySelector(".js-checkout-quantity").innerHTML =
+    `${cartQuantity} items`;
+}
+
+updateCartQuantity();
