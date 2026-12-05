@@ -97,6 +97,7 @@ document.querySelectorAll(".js-delete-link").forEach((link) => {
       `.js-cart-item-container-${productId}`,
     );
     container.remove();
+    updateCartQuantity();
   });
 });
 
