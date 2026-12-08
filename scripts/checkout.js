@@ -32,11 +32,11 @@ cart.forEach((cartItem) => {
           </div>
           <div class="product-price">$${formatMoney(matchingProduct.priceCents)}</div>
           <div class="product-quantity">
-            <span> Quantity: <span class="quantity-label">${cartItem.quantity}</span> </span>
+            <span> Quantity: <span class="quantity-label js-quantity-label-${matchingProduct.id}">${cartItem.quantity}</span> </span>
             <span class="update-quantity-link link-primary js-update-link" data-product-id="${matchingProduct.id}">
               Update
             </span>
-            <input class="quantity-input">
+            <input class="quantity-input js-quantity-input-${matchingProduct.id}">
             <span class="save-quantity-link link-primary js-save-quantity-link" data-product-id="${matchingProduct.id}">Save</span>
             <span class="delete-quantity-link link-primary js-delete-link" data-product-id="${matchingProduct.id}">
               Delete
@@ -122,6 +122,14 @@ document.querySelectorAll(".js-save-quantity-link").forEach((link) => {
     );
 
     container.classList.remove("is-editing-quantity");
+
+    const quantity = document.querySelector(`.js-quantity-input-${productId}`);
+
+    const newQuantity = Number(quantity.value);
+
+    // container.querySelector(".js-quantity-label").innerHTML = newQuantity;
+    document.querySelector(`.js-quantity-label-${productId}`).innerHTML =
+      newQuantity;
   });
 });
 
