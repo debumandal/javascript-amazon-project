@@ -1,4 +1,9 @@
-import { cart, removeFromCart, calculateCartQuantity } from "../data/cart.js";
+import {
+  cart,
+  removeFromCart,
+  calculateCartQuantity,
+  updateQuantity,
+} from "../data/cart.js";
 import { products } from "../data/products.js";
 import { formatMoney } from "./Utils/money.js";
 
@@ -130,6 +135,8 @@ document.querySelectorAll(".js-save-quantity-link").forEach((link) => {
     // container.querySelector(".js-quantity-label").innerHTML = newQuantity;
     document.querySelector(`.js-quantity-label-${productId}`).innerHTML =
       newQuantity;
+
+    updateQuantity(productId, newQuantity);
   });
 });
 
