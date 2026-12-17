@@ -1,5 +1,5 @@
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
-import isWeekend from "../Utils/dateUtils.js";
+import isSatSun from "../Utils/dateUtils.js";
 
 /* 15a.
 const today = dayjs();
@@ -45,9 +45,18 @@ console.log(isWeekend(dayjs("2026-12-20"))); // Sunday
 console.log(isWeekend(dayjs("2026-12-21"))); // Monday
 */
 
+/*
 //15f.
 const date = dayjs();
 
 console.log(isWeekend(dayjs("2026-12-19"))); // Saturday
 console.log(isWeekend(dayjs("2026-12-20"))); // Sunday
 console.log(isWeekend(dayjs("2026-12-21"))); // Monday
+*/
+
+//15g.
+const date = dayjs();
+
+console.log(isSatSun(dayjs("2026-12-19"))); // Saturday
+console.log(isSatSun(dayjs("2026-12-20"))); // Sunday
+console.log(isSatSun(dayjs("2026-12-21"))); // Monday
