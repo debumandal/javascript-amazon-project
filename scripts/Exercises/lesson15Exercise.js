@@ -20,6 +20,24 @@ const date = today.subtract(1, "months");
 console.log(date.format("MMMM D"));
 */
 
+/*
 //15d.
 const today = dayjs();
 console.log(today.format("dddd"));
+*/
+
+//15e.
+const date = dayjs();
+
+const isWeekend = (date) => {
+  const dayOfWeek = date.format("dddd");
+  if (dayOfWeek === "Saturday" || dayOfWeek === "Sunday") {
+    return true;
+  } else {
+    return false;
+  }
+};
+
+console.log(isWeekend(dayjs("2026-12-19"))); // Saturday
+console.log(isWeekend(dayjs("2026-12-20"))); // Sunday
+console.log(isWeekend(dayjs("2026-12-21"))); // Monday
