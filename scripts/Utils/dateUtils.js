@@ -1,4 +1,4 @@
-export const isWeekend = (date) => {
+const isWeekend = (date) => {
   const dayOfWeek = date.format("dddd");
   if (dayOfWeek === "Saturday" || dayOfWeek === "Sunday") {
     return true;
@@ -6,3 +6,5 @@ export const isWeekend = (date) => {
     return false;
   }
 };
+
+export default isWeekend;

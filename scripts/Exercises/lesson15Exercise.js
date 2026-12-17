@@ -1,5 +1,5 @@
 import dayjs from "https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js";
-import { isWeekend } from "../Utils/dateUtils.js";
+import isWeekend from "../Utils/dateUtils.js";
 
 /* 15a.
 const today = dayjs();
