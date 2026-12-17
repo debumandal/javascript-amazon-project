@@ -13,7 +13,13 @@ const date = today.add(1, "months");
 console.log(date.format("MMMM D"));
 */
 
+/*
 //15c.
 const today = dayjs();
 const date = today.subtract(1, "months");
 console.log(date.format("MMMM D"));
+*/
+
+//15d.
+const today = dayjs();
+console.log(today.format("dddd"));
