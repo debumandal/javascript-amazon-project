@@ -127,7 +127,6 @@ export function renderOrderSummary() {
       removeFromCart(productId);
 
       renderOrderSummary();
-      updateCartQuantity();
       renderPaymentSummary();
     });
   });
@@ -192,5 +191,6 @@ export function renderOrderSummary() {
 
     updateQuantity(productId, newQuantity);
     updateCartQuantity();
+    renderPaymentSummary();
   }
 }
