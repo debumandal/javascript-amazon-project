@@ -5,7 +5,7 @@ import {
   updateQuantity,
   updateDeliveryOption,
 } from "../../data/cart.js";
-import { products, getProduct } from "../../data/products.js";
+import { getProduct } from "../../data/products.js";
 import { formatMoney } from "../Utils/money.js";
 
 import {
@@ -184,10 +184,12 @@ export function renderOrderSummary() {
     // container.querySelector(".js-quantity-label").innerHTML = newQuantity;
     // document.querySelector(`.js-quantity-label-${productId}`).innerHTML =
     //   newQuantity;
-    container.querySelector(".js-quantity-label").innerHTML = newQuantity;
+    // container.querySelector(".js-quantity-label").innerHTML = newQuantity;
 
     updateQuantity(productId, newQuantity);
-    updateCartQuantity();
+
+    renderCheckoutHeader();
+    renderOrderSummary();
     renderPaymentSummary();
   }
 }
