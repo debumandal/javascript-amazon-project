@@ -19,11 +19,7 @@ function saveToStorage() {
   localStorage.setItem("cart", JSON.stringify(cart));
 }
 
-export function addToCart(productId) {
-  const quantity = Number(
-    document.querySelector(`.js-quantity-selector-${productId}`).value,
-  );
-
+export function addToCart(productId, quantity) {
   let matchingItems;
 
   cart.forEach((cartItem) => {
