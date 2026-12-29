@@ -1,4 +1,4 @@
-import { formatMoney } from "../scripts/Utils/money.js";
+import { formatMoney } from "../../scripts/Utils/money.js";
 
 // Automated Testing (use code to test code)
 
