@@ -14,4 +14,8 @@ describe("test suite: formatMoney", () => {
     expect(formatMoney(2000.4)).toEqual("20.00");
     expect(formatMoney(2000.3)).toEqual("20.00");
   });
+
+  it("works with negative value", () => {
+    expect(formatMoney(-1000)).toEqual("-10.00");
+  });
 });
