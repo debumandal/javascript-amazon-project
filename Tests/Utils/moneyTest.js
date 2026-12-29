@@ -12,5 +12,6 @@ describe("test suite: formatMoney", () => {
   it("round up to the nearest cent", () => {
     expect(formatMoney(2000.5)).toEqual("20.01");
     expect(formatMoney(2000.4)).toEqual("20.00");
+    expect(formatMoney(2000.3)).toEqual("20.00");
   });
 });
