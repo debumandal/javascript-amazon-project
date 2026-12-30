@@ -1,4 +1,5 @@
 import { renderOrderSummary } from "../../scripts/checkout/orderSummary.js";
+import { renderPaymentSummary } from "../../scripts/checkout/paymentSummary.js";
 import { loadFromStorage, cart } from "../../data/cart.js";
 import { formatMoney } from "../../scripts/Utils/money.js";
 
@@ -104,5 +105,30 @@ describe("test suite: renderOrderSummary", () => {
         .querySelector(`.js-product-price-${productId2}`)
         .textContent.trim(),
     ).toEqual(`$${formatMoney(2095)}`);
+  });
+
+  it("updating the delivery option", () => {
+    document.querySelector(`.js-delivery-option-${productId1}-3`).click();
+
+    const deliveryOptionInput = document.querySelector(
+      `.js-delivery-option-input-${productId1}-3`,
+    );
+
+    renderOrderSummary();
+    renderPaymentSummary();
+
+    const shippingPrice =
+      document.querySelector(".js-shipping-price").textContent;
+
+    const orderTotal = document.querySelector(".js-total-price").textContent;
+
+    expect(shippingPrice).toEqual("$14.98");
+    expect(orderTotal).toEqual("$63.50");
+
+    expect(deliveryOptionInput.checked).toEqual(true);
+
+    expect(cart.length).toEqual(2);
+
+    expect(cart[0].deliveryOptionId).toEqual(3);
   });
 });
