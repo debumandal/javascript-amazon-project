@@ -1,5 +1,6 @@
 import { renderOrderSummary } from "../../scripts/checkout/orderSummary.js";
 import { loadFromStorage, cart } from "../../data/cart.js";
+import { formatMoney } from "../../scripts/Utils/money.js";
 
 describe("test suite: renderOrderSummary", () => {
   const productId1 = "e43638ce-6aa0-4b85-b27f-e1d07eb678c6";
@@ -57,9 +58,21 @@ describe("test suite: renderOrderSummary", () => {
 
     expect(
       document
+        .querySelector(`.js-product-price-${productId1}`)
+        .textContent.trim(),
+    ).toEqual(`$${formatMoney(1090)}`);
+
+    expect(
+      document
         .querySelector(`.js-product-name-${productId2}`)
         .textContent.trim(),
     ).toEqual("Intermediate Size Basketball");
+
+    expect(
+      document
+        .querySelector(`.js-product-price-${productId2}`)
+        .textContent.trim(),
+    ).toEqual(`$${formatMoney(2095)}`);
   });
 
   it("remove the cart", () => {
@@ -85,5 +98,11 @@ describe("test suite: renderOrderSummary", () => {
     expect(
       document.querySelector(`.js-product-name-${productId2}`).innerText,
     ).toEqual("Intermediate Size Basketball");
+
+    expect(
+      document
+        .querySelector(`.js-product-price-${productId2}`)
+        .textContent.trim(),
+    ).toEqual(`$${formatMoney(2095)}`);
   });
 });
