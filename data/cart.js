@@ -54,8 +54,11 @@ export function removeFromCart(productId) {
       newCart.push(cartItem);
     }
   });
-  cart = newCart;
-  saveToStorage();
+
+  if (newCart.length !== cart.length) {
+    cart = newCart;
+    saveToStorage();
+  }
 }
 
 export function calculateCartQuantity() {
