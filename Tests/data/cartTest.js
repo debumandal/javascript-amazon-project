@@ -105,6 +105,7 @@ describe("test suite: removeFromCart", () => {
 describe("test suite: updateDeliveryOption", () => {
   const productId1 = "e43638ce-6aa0-4b85-b27f-e1d07eb678c6";
   const productId2 = "15b6fc6f-327a-4ec4-896f-486349e85a3d";
+  const productId3 = "15b6fc6f-327a-4ec4-896f-486349e88e7t9fd";
   beforeEach(() => {
     spyOn(localStorage, "setItem");
     spyOn(localStorage, "getItem").and.callFake(() => {
@@ -141,5 +142,13 @@ describe("test suite: updateDeliveryOption", () => {
       "cart",
       JSON.stringify(cart),
     );
+  });
+
+  it("does not update delivery option if product is not in cart", () => {
+    updateDeliveryOption(productId3, 3);
+    expect(cart.length).toEqual(2);
+    expect(cart[0].deliveryOptionId).toEqual(1);
+    expect(cart[1].deliveryOptionId).toEqual(2);
+    expect(localStorage.setItem).not.toHaveBeenCalled();
   });
 });

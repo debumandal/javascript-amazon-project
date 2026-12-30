@@ -90,6 +90,10 @@ export function updateDeliveryOption(productId, deliveryOptionId) {
     }
   });
 
+  if (!matchingItems) {
+    return;
+  }
+
   matchingItems.deliveryOptionId = Number(deliveryOptionId);
 
   saveToStorage();
