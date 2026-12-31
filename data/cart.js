@@ -1,3 +1,5 @@
+import { deliveryOptions } from "./deliveryOption.js";
+
 export let cart;
 
 loadFromStorage();
@@ -91,6 +93,14 @@ export function updateDeliveryOption(productId, deliveryOptionId) {
   });
 
   if (!matchingItems) {
+    return;
+  }
+
+  const isValidDeliveryOption = deliveryOptions.some((option) => {
+    return option.id === Number(deliveryOptionId);
+  });
+
+  if (!isValidDeliveryOption) {
     return;
   }
 

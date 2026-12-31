@@ -151,4 +151,13 @@ describe("test suite: updateDeliveryOption", () => {
     expect(cart[1].deliveryOptionId).toEqual(2);
     expect(localStorage.setItem).not.toHaveBeenCalled();
   });
+
+  it("does not update delivery option when the deliveryOptionId is invalid", () => {
+    updateDeliveryOption(productId1, 5);
+
+    expect(cart.length).toEqual(2);
+    expect(cart[0].deliveryOptionId).toEqual(1);
+    expect(cart[1].deliveryOptionId).toEqual(2);
+    expect(localStorage.setItem).not.toHaveBeenCalled();
+  });
 });
